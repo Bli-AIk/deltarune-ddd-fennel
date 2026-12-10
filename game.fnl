@@ -1,5 +1,5 @@
 (local Repl (require :lib.stdio))
-(local Slab (require :lib.Slab))
+(local UI (require :ui))
 
 ;; Keep game state in a global table so `,reload game` preserves it
 (global state
@@ -7,20 +7,16 @@
 
 (global bgm (or _G.bgm {:path "assets/bgm/ma/1.ogg"}))
 
-(fn love.load [args]
+(fn love.load []
   (Repl.start)
-  (Slab.Initialize args)
+  (UI.load)
   ;;
   (set bgm.source (love.audio.newSource bgm.path :stream))
   (bgm.source:setVolume 0.4)
   (bgm.source:play))
 
 (fn love.update [dt]
-  (Slab.Update dt)
-  (Slab.BeginWindow :bgm {:Title "BGM"})
-  (Slab.Text "Hello Slab!")
-  (when (Slab.Button "Click") (print "clicked"))
-  (Slab.EndWindow)
+  (UI.update dt)
   ;;
   (let [is-down love.keyboard.isDown
         delta (* state.speed dt)]
@@ -36,10 +32,10 @@
 (fn love.draw []
   (love.graphics.print state.text state.x state.y)
   ;;
-  (Slab.Draw))
+  (UI.draw))
 
-;; Ensure blocking stdio/FIFO REPL threads do not keep the love process alive on quit
 (fn love.quit []
+  (UI.quit)
   (os.exit 0))
 
 ;; (set state.speed 500)

@@ -12,4 +12,5 @@ _G.exit = function()
 	love.event.quit()
 end
 
+package.cpath = package.cpath .. ";./lib/?.so"
 require("game")

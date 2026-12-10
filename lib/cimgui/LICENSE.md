@@ -1,8 +1,33 @@
---[[
+Licensing information
+=====================
 
-MIT License
+This distribution contains code from the following projects (full license text below):
 
-Copyright (c) 2019-2021 Love2D Community <love2d.org>
+- cimgui-love
+	+ Website: https://github.com/apicici/cimgui-love
+	+ License: MIT License
+	+ Copyright (c) 2021 apicici
+- cimgui
+	+ Website: https://github.com/cimgui/cimgui
+	+ License: MIT License
+	+ Copyright (c) 2015 Stephan Dilly
+- Dear ImGui
+	+ Website: https://github.com/ocornut/imgui
+	+ License: MIT License
+	+ Copyright (c) 2014-2021 Omar Cornut
+- love-imgui
+	+ Website: https://github.com/slages/love-imgui
+	+ License: MIT License
+	+ Copyright (c) 2016 slages
+- Proggy Fonts
+	+ Website: https://github.com/bluescan/proggyfonts
+	+ License: MIT License
+	+ Copyright (c) 2004, 2005 Tristan Grimmer
+	
+License text
+============
+
+## MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,34 +47,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
---]]
-
-local TablePool = {}
-TablePool.__index = TablePool
-
-function TablePool:pull()
-	local count = self[0]
-	if count == 0 then return {} end
-
-	local result = self[count]
-	self[count], self[0] = nil, count - 1
-
-	return result
-end
-
-function TablePool:pullClean()
-	local result = self:pull()
-	for k in pairs(result) do
-		result[k] = nil
-	end
-	return result
-end
-
-function TablePool:push(t)
-	local count = self[0] + 1
-	self[count], self[0] = t, count
-end
-
-return function()
-	return setmetatable({ [0] = 0 }, TablePool)
-end
