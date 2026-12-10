@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Convert a .fnl file path to a Fennel module name and send `,reload <mod>` to the REPL.
+# Usage: ./scripts/repl-reload game.fnl
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TARGET="${1:-game.fnl}"
+
+# Strip leading ./ or absolute project root prefix
+REL="${TARGET#"$ROOT/"}"
+REL="${REL#./}"
+MOD="${REL%.fnl}"
+MOD="${MOD%/init}"
+MOD="${MOD//\//.}"
+
+if [[ -z "$MOD" ]]; then
+  echo "Could not derive module name from: $TARGET" >&2
+  exit 1
+fi
+
+"$ROOT/scripts/repl-send" ",reload $MOD"
+echo "Sent: ,reload $MOD"

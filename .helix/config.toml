@@ -1,0 +1,5 @@
+# Project-local evil-helix keybindings.
+# `Space + l`: launch or restart Love2D in sync with the bottom-left Fennel REPL pane.
+
+[keys.normal.space]
+l = ":sh ./scripts/launch-game.sh"

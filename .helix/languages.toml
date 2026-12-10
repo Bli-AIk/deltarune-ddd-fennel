@@ -1,0 +1,8 @@
+# Project-local Helix language config.
+# Global `hx --health fennel` already has `fennel-ls` and `fnlfmt` configured;
+# here we just enable auto-format on save for Fennel files in this project.
+
+[[language]]
+name = "fennel"
+auto-format = true
+indent = { tab-width = 2, unit = "  " }

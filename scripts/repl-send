@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Send Fennel code from stdin (or arguments) to the running Love2D REPL FIFO.
+# Designed for evil-helix `:pipe-to ./scripts/repl-send` or CLI use.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+FIFO="${LOVE_REPL_FIFO:-$ROOT/.repl.fifo}"
+
+if [[ ! -p "$FIFO" ]]; then
+  echo "REPL FIFO not found ($FIFO). Is ./scripts/repl.sh running?" >&2
+  exit 1
+fi
+
+if [[ $# -gt 0 ]]; then
+  timeout 2 bash -c 'printf "%s\n" "$1" > "$2"' _ "$*" "$FIFO"
+else
+  timeout 2 bash -c 'cat > "$1"' _ "$FIFO"
+fi

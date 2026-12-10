@@ -1,0 +1,29 @@
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=1 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    tab name="love-fennel" focus=true {
+        pane split_direction="vertical" {
+            // Left area: Editor on top, REPL + Shell on bottom
+            pane size="68%" split_direction="horizontal" {
+                pane name="Editor (evil-helix)" size="72%" focus=true command="hx" {
+                    args "game.fnl"
+                }
+                pane size="28%" split_direction="vertical" {
+                    pane name="Fennel REPL (Love2D)" size="50%" command="./scripts/repl-loop.sh"
+                    pane name="Terminal" size="50%"
+                }
+            }
+
+            // Right tall pane: AI Assistant
+            pane name="AI Assistant" size="32%"
+        }
+    }
+}
