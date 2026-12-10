@@ -3,3 +3,10 @@
 
 [keys.normal.space]
 l = ":sh ./scripts/launch-game.sh"
+
+[keys.normal.space.","]
+r = [":write", ":sh ./scripts/repl-reload %{buffer_name}"]
+
+[keys.select.space.","]
+s = ":pipe-to ./scripts/repl-send"
+r = [":write", ":sh ./scripts/repl-reload %{buffer_name}"]
