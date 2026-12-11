@@ -32,7 +32,7 @@
 (fn love.draw []
   (love.graphics.print state.text state.x state.y)
   ;;
-  (UI.draw))
+  (UI.draw bgm))
 
 (fn love.quit []
   (UI.quit)

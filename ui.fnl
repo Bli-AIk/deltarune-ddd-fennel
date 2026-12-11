@@ -31,14 +31,17 @@
   (imgui.love.Update dt)
   (imgui.NewFrame))
 
-(fn draw []
-  (imgui.ShowDemoWindow)
+(fn draw [bgm]
+  (imgui.Begin "BGM")
+  (local playing? (bgm.source:isPlaying))
+  (when (imgui.Button (if playing? "Pause" "Play"))
+    (if playing? (bgm.source:pause) (bgm.source:play)))
+  (imgui.End)
+  ;
   (imgui.Render)
   (imgui.love.RenderDrawLists))
 
 (fn quit []
-  (imgui.love.Shutdown)
-)
-
+  (imgui.love.Shutdown))
 
 {:load load :update update :draw draw :quit quit}
